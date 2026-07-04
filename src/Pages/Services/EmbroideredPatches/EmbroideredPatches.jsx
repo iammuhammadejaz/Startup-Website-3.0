@@ -175,6 +175,54 @@ const embroideryPortfolio = [
     desc: "High-end embroidery with superior finish",
     category: "Embroidered Patches",
   },
+  {
+    imageURL: "/images/our-portfolio/embroidery/thirteen.jpg",
+    title: "Premium Uniform Patch",
+    desc: "High-quality embroidery for professional uniforms",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/fourteen.jpg",
+    title: "Custom Name Patch",
+    desc: "Personalized embroidery with crisp detail",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/fiveteeen.jpg",
+    title: "Outdoor Gear Patch",
+    desc: "Durable embroidered patch built for rugged use",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/sixteen.jpg",
+    title: "Event Commemorative Patch",
+    desc: "Special edition embroidery for celebrations",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/seventeen.jpg",
+    title: "Streetwear Patch",
+    desc: "Bold embroidery designed for modern fashion",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/eighteen.jpg",
+    title: "Branding Patch",
+    desc: "Professional patch for promotional campaigns",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/ninteen.jpg",
+    title: "Vintage Collector Patch",
+    desc: "Classic style embroidery with heritage appeal",
+    category: "Embroidered Patches",
+  },
+  {
+    imageURL: "/images/our-portfolio/embroidery/twenty.jpg",
+    title: "Signature Design Patch",
+    desc: "Unique embroidery for standout branding",
+    category: "Embroidered Patches",
+  },
 ];
 const EmbroideredPatches = () => {
   useEffect(() => {

@@ -82,6 +82,18 @@ const PortfolioTab = () => {
       description: "Creative embroidery design.",
       readmore: "read more",
     },
+        {
+      img: "/images/our-portfolio/embroidery/six.jpg",
+      title: "Embroidery Work 5",
+      description: "Creative embroidery design.",
+      readmore: "read more",
+    },
+        {
+      img: "/images/our-portfolio/embroidery/seven.jpg",
+      title: "Embroidery Work 5",
+      description: "Creative embroidery design.",
+      readmore: "read more",
+    },
     {
       img: "/images/our-portfolio/embroidery/eight.jpg",
       title: "Embroidery Work 6",
@@ -110,6 +122,54 @@ const PortfolioTab = () => {
       img: "/images/our-portfolio/embroidery/twelve.jpg",
       title: "Embroidery Work 6",
       description: "Modern embroidery pattern.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/thirteen.jpg",
+      title: "Embroidery Work 7",
+      description: "Premium uniform embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/fourteen.jpg",
+      title: "Embroidery Work 8",
+      description: "Customized name embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/fiveteeen.jpg",
+      title: "Embroidery Work 9",
+      description: "Rugged outdoor gear embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/sixteen.jpg",
+      title: "Embroidery Work 10",
+      description: "Event commemorative embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/seventeen.jpg",
+      title: "Embroidery Work 11",
+      description: "Streetwear-inspired embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/eighteen.jpg",
+      title: "Embroidery Work 12",
+      description: "Promotional branding embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/ninteen.jpg",
+      title: "Embroidery Work 13",
+      description: "Vintage collector embroidery.",
+      readmore: "read more",
+    },
+    {
+      img: "/images/our-portfolio/embroidery/twenty.jpg",
+      title: "Embroidery Work 14",
+      description: "Signature design embroidery.",
       readmore: "read more",
     },
   ];
