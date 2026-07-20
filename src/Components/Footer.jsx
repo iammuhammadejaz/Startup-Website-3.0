@@ -14,6 +14,7 @@ import iconFour from "../image/TwitterIcon.png";
 import { Link as ScrollLink } from "react-scroll";
 import { YouTube } from "@mui/icons-material";
 import { AiOutlineYoutube } from "react-icons/ai";
+import { SiTiktok } from "react-icons/si";
 import { Link } from "react-router-dom";
 
 function Footer() {
@@ -413,19 +414,61 @@ function Footer() {
                   alignItems: "center",
                   transition: "background-color 0.3s ease",
                   "&:hover": {
-                    backgroundColor: "rgba(255, 255, 255, 0.15)", // White with opacity 0.15 on hover
+                    backgroundColor: "rgba(255, 255, 255, 0.15)",
                   },
                   cursor: "pointer",
-                  margin:"10px 0px"
+                  margin: 0,
+                  padding: 0,
                 }}
               >
-                <a 
-                
-                 style={{color:"#fff", }}
-                href="https://www.youtube.com/@patchmakersofficial" target="_blank">
-                  {" "}
-                  {/* <img src={iconFour} width="22px" height="22px" /> */}
-                  <AiOutlineYoutube/>
+                <a
+                  href="https://www.youtube.com/@patchmakersofficial"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "100%",
+                    height: "100%",
+                  }}
+                >
+                  <AiOutlineYoutube size={22} />
+                </a>
+              </Box>
+
+              <Box
+                sx={{
+                  width: "50px",
+                  height: "50px",
+                  borderRadius: "50%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  transition: "background-color 0.3s ease",
+                  "&:hover": {
+                    backgroundColor: "rgba(255, 255, 255, 0.15)",
+                  },
+                  cursor: "pointer",
+                  margin: 0,
+                  padding: 0,
+                }}
+              >
+                <a
+                  href="https://www.tiktok.com/@patchmakersofficial"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "100%",
+                    height: "100%",
+                  }}
+                >
+                  <SiTiktok size={20} />
                 </a>
               </Box>
             </Box>
