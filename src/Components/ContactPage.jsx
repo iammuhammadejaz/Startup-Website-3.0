@@ -11,6 +11,14 @@ import { CgCross } from "react-icons/cg";
 import StyledHeading from "./StyledHeading";
 import { Link } from "react-router-dom";
 
+const customPatchCategories = [
+  "Embroidered Patches",
+  "Chenille Patches",
+  "Sublimation Patches",
+  "PVC Patches",
+  "Leather Patches",
+];
+
 const Contactpage = ({ hideblueBox }) => {
   const initialFormState = {
     firstName: "",
@@ -19,6 +27,7 @@ const Contactpage = ({ hideblueBox }) => {
     phoneNumber: "",
     message: "",
     subject: "",
+    customPatchCategory: "",
   };
   const [formData, setFormData] = useState(initialFormState);
   const [loading, setIsLoading] = useState(false);
@@ -35,7 +44,20 @@ const Contactpage = ({ hideblueBox }) => {
     setSnackbar({ open: true, message, severity });
   };
   const handleSubjectChange = (subject) => {
-    setFormData({ ...formData, subject });
+    setFormData((currentFormData) => ({
+      ...currentFormData,
+      subject,
+      customPatchCategory:
+        subject === "Custom Patches"
+          ? currentFormData.customPatchCategory
+          : "",
+    }));
+  };
+  const handleCustomPatchCategoryChange = (customPatchCategory) => {
+    setFormData((currentFormData) => ({
+      ...currentFormData,
+      customPatchCategory,
+    }));
   };
   const clearState = (subject) => {
     setFormData(initialFormState);
@@ -72,6 +94,13 @@ const Contactpage = ({ hideblueBox }) => {
       showToast("Subject is required");
       return;
     }
+    if (
+      formData.subject === "Custom Patches" &&
+      !formData.customPatchCategory
+    ) {
+      showToast("Please select a patch category");
+      return;
+    }
     if (!formData.message.trim()) {
       showToast("Message is required");
       return;
@@ -82,8 +111,14 @@ const Contactpage = ({ hideblueBox }) => {
       name: formData.firstName + " " + formData.lastName,
       email: formData.email,
       number: formData.phoneNumber,
-      subject: formData.subject,
-      message: formData.message,
+      subject:
+        formData.subject === "Custom Patches"
+          ? `${formData.subject} - ${formData.customPatchCategory}`
+          : formData.subject,
+      message:
+        formData.subject === "Custom Patches"
+          ? `Patch Category: ${formData.customPatchCategory}\n\n${formData.message}`
+          : formData.message,
     };
     try {
       const response = await fetch(
@@ -643,6 +678,74 @@ const Contactpage = ({ hideblueBox }) => {
                   </Typography>
                 </Box>
               </Box>
+              {formData.subject === "Custom Patches" && (
+                <Box sx={{ marginTop: "20px" }}>
+                  <Typography
+                    sx={{
+                      marginBottom: "14px",
+                      fontSize: "16px",
+                      fontFamily: "satoshi-light",
+                    }}
+                  >
+                    Select Patch Category:
+                  </Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: { md: "1.5rem", xs: "1rem" },
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {customPatchCategories.map((category) => (
+                      <Box
+                        key={category}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={formData.customPatchCategory === category}
+                        onClick={() =>
+                          handleCustomPatchCategoryChange(category)
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            handleCustomPatchCategoryChange(category);
+                          }
+                        }}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={
+                            formData.customPatchCategory === category
+                              ? checkIcon
+                              : unCheckedIcon
+                          }
+                          alt=""
+                          sx={{
+                            width: "19px",
+                            height: "19px",
+                            marginRight: "10px",
+                          }}
+                        />
+                        <Typography
+                          sx={{
+                            fontSize: "16px",
+                            fontWeight: "400",
+                            fontFamily: "Inter",
+                            color: "#939393",
+                          }}
+                        >
+                          {category}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+                </Box>
+              )}
             </Box>
 
             <TextField
