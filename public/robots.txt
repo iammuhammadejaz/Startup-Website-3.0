@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /test-upload
+
+Sitemap: https://www.patchmakers.us/sitemap.xml
