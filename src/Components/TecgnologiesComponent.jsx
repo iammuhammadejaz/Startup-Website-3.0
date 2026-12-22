@@ -14,7 +14,7 @@ const frontend = [
   { image:  "/images/software-logo/Pr.svg", type: "Pr" },
   { image:  "/images/software-logo/Ps.svg", type: "Ps" },
   { image:  "/images/software-logo/tajima.svg", type: "Tajima" },
-  { image: "/images/software-logo/wilcone.svg", type: "Wilcone" },
+  { image: "/images/software-logo/wilcone.svg", type: "Wilcom" },
 ];
 
 

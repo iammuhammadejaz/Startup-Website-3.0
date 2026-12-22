@@ -252,7 +252,7 @@ function Footer() {
               ]}
               heading={"Our Services"}
               data={[
-                "Digitiizng",
+                "Digitizing",
                 "Vector Art",
                 "Customize Patches",
                 "Video Editing",
@@ -273,7 +273,7 @@ function Footer() {
                 flexBasis: "304.4px",
                 fontFamily: "Outfit",
               }}
-              heading={"Contact Infomation"}
+              heading={"Contact Information"}
               links={[
                 "tel:+13074008653",
                 "https://wa.me/447928062002",
@@ -282,9 +282,9 @@ function Footer() {
               ]}
               data={[
                 "Phone:  +1 (307) 400 8653",
-                "Whatspp: +44 (792) 806 2002",
+                "WhatsApp: +44 (792) 806 2002",
                 "Email: sales@patchmakers.us",
-                "Address:1133 WOLCOTT ST SPC 4, CASPER, WY, 82601",
+                "Address:133 WOLCOTT ST SPC 4, CASPER, WY, 82601",
               ]}
             />
           </Box>

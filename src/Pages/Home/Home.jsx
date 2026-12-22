@@ -74,7 +74,7 @@ const Home = () => {
     },
     {
       id: 2,
-      question: "Where are you guys based of?",
+      question: "Where are you based?",
       answer: "We have multiple locations to serve our customers efficiently: Office: Wyoming, USA 🇺🇸 Production Houses: Pakistan 🇵🇰 & China 🇨🇳 This allows us to provide high-quality custom patches at competitive prices while ensuring fast production and delivery. Let us know how we can assist you!"
     },
     {
@@ -482,7 +482,7 @@ const Home = () => {
                   fontSize: "20px",
                 }}
               >
-                Team Member
+                Team Members
               </Typography>
             </Typography>
           </Box>

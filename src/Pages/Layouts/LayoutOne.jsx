@@ -115,7 +115,7 @@ function LayoutOne() {
                   lineHeight: { xs: "24px", xl: "36px" },
                 }}
               >
-             We crafts bespoke patches and offers digitizing and vector art services. Elevate your style and brand with our personalized designs and expert craftsmanship. Let us bring your creative ideas to life. Discover the art of customization with Patch Makers today!
+             We craft bespoke patches and offer digitizing and vector art services. Elevate your style and brand with our personalized designs and expert craftsmanship. Let us bring your creative ideas to life. Discover the art of customization with Patch Makers today!
               </Typography>
               <Box
                 className="bannerButton"
