@@ -56,7 +56,7 @@ export const pages: ServicePage[] = [
     title: "Custom Embroidered Patches", searchTitle: "Custom Embroidered Patches, 10 Piece Minimum", description: "Custom embroidered patches stitched from your logo or sketch. Choose the shape, border and backing. Minimum order 10 pieces, with a free quote and mockup.",
     h1: "Custom embroidered patches",
     intro: "Your logo, name or artwork stitched in raised thread on fabric. It's the classic patch: textured, hard-wearing and right at home on uniforms, jackets and hats.",
-    hero: work("embroidery/bless-your-heart", "Embroidered “Bless Your Heart” patch with a leopard-print edge"),
+    hero: work("embroidery/wild-and-free", "Embroidered “Wild & Free” tiger patch with bright flowers"),
     facts: standard,
     choicesTitle: "Pick your border",
     choices: [
