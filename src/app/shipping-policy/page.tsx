@@ -7,11 +7,11 @@ export const metadata = policyMetadata("Shipping Policy", "How long Patch Makers
 export default function ShippingPolicy() {
   return (
     <PolicyPage title="Shipping policy" intro="Delivery times, costs, tracking and customs." updated="December 29, 2026" path={shippingPath}>
-      <p>Most orders reach you in 10 to 12 business days, with production and shipping included. We ship to the USA, Canada and worldwide.</p>
+      <p>Most orders reach you in 8 to 10 business days, with production and shipping included. We ship to the USA, Canada and worldwide.</p>
 
       <h2>Timeline</h2>
       <ul>
-        <li>The 10 to 12 business days start after payment is received and your mockup is approved.</li>
+        <li>The 8 to 10 business days start after payment is received and your mockup is approved.</li>
         <li>Rush production is available on request. Ask us for a faster date and we will confirm it in writing before you pay.</li>
         <li>Weekends and public holidays are not counted as business days.</li>
       </ul>
