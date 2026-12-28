@@ -11,18 +11,22 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { PatchMaker } from "@/components/PatchMaker";
 import { QuoteLink } from "@/components/QuoteLink";
 import { artworkPages, pageFor, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { backings, company, mockupPath, patchTypes, services, site, steps } from "@/lib/site";
+import { aboutPath, backings, company, mockupPath, patchTypes, services, site, steps } from "@/lib/site";
 import { featured, groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** Says who we are in one line, so we aren't mistaken for companies with a similar name. */
+const who = `${site.name} is a custom patch company based in ${site.city}, Wyoming. We've made patches since ${company.since} and ship worldwide.`;
+
 // Tells Google who runs the site.
 const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url }, {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
+  description: who,
   foundingDate: company.since,
   url: site.url,
   logo: `${site.url}/logo.png`,
@@ -47,6 +51,7 @@ export default function Home() {
       <main id="main">
         <Banner />
         <Facts facts={[["Minimum order", site.minimum], ["Turnaround", site.turnaround], ["Quote and mockup", "Free"], ["Shipping", "Worldwide"]]} />
+        <p className="wide-pad who">{who} <Link href={aboutPath}>About us</Link></p>
 
         <section className="band design" id="make">
           <div>
