@@ -15,7 +15,7 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 /** Quote card, links and contact details, at the end of every page. */
-export function Footer() {
+export function Footer({ faq }: { faq: boolean }) {
   return (
     <footer className="foot">
       <div className="foot-card">
@@ -54,7 +54,7 @@ export function Footer() {
             <li><Link href={aboutPath}>About us</Link></li>
             <li><Link href={workPath}>See our work</Link></li>
             <li><Link href={mockupPath}>Mockup studio</Link></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li>{faq ? <a href="#faq">FAQ</a> : <Link href="/#faq">FAQ</Link>}</li>
             <li><Link href={contactPath}>Contact us</Link></li>
           </ul>
         </nav>

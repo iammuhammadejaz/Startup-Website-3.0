@@ -26,7 +26,7 @@ export default function OurWork() {
           <p>Patches, transfers and artwork in every style we offer. Pick a type, or click any picture to see it larger.</p>
         </section>
         <div className="wide-pad folio-body"><Portfolio groups={groups} /></div>
-        <Closing title="Get your free quote" faqTitle="Questions, answered" />
+        <Closing title="Get your free quote" />
       </main>
     </>
   );

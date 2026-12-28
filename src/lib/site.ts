@@ -13,6 +13,7 @@ export const site = {
   turnaround: "8–10 business days",
   // DTF sheets have their own numbers.
   dtf: { minimum: "25 pieces", turnaround: "6–7 business days" },
+  trustpilotUrl: "https://www.trustpilot.com/review/patchmakers.us",
   reviewsUrl: "https://www.facebook.com/patchmakersofficial/reviews",
   social: [
     ["Facebook", "https://www.facebook.com/patchmakersofficial"],
@@ -100,6 +101,12 @@ export const company = {
   projects: "1,000+",
   software: ["Wilcom", "Tajima", "Pulse", "CorelDRAW", "Adobe Illustrator", "Photoshop"],
 };
+
+/** Says who we are in one line, so we aren't mistaken for companies with a similar name. */
+export const definition = `${site.name} is a custom patch company based in ${site.city}, Wyoming. We've made patches since ${company.since} and ship worldwide.`;
+
+/** Every page's hidden data for search engines points to the company by this ID. */
+export const companyId = `${site.url}/#organization`;
 
 export const reasons = [
   ["Free quote and mockup", "See the price and the design before you decide anything."],

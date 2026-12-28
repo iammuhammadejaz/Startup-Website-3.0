@@ -1,13 +1,13 @@
 import { Footer } from "@/components/Footer";
 import { QuoteForm } from "@/components/QuoteForm";
-import { address, faqs, site } from "@/lib/site";
+import { address, site } from "@/lib/site";
 
-/** Quote, FAQ and footer, shared by every page. */
-export function Closing({ title, intro, general, faqTitle, product, questions = faqs, children }: {
+/** Quote form and footer, shared by every page, with the page's own questions if it has any. */
+export function Closing({ title, intro, general, product, questions, children }: {
   title: string; intro?: string;
   /** On the contact page: the form also takes questions, and the page already lists the contact details. */
   general?: boolean;
-  faqTitle: string; product?: string; questions?: string[][];
+  product?: string; questions?: string[][];
   children?: React.ReactNode;
 }) {
   return (
@@ -31,12 +31,14 @@ export function Closing({ title, intro, general, faqTitle, product, questions = 
         </div>
         <QuoteForm product={product} general={general} />
       </section>
-      <section className="band faq" id="faq">
-        <h2>{faqTitle}</h2>
-        <div>{questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      </section>
+      {questions && (
+        <section className="band faq" id="faq">
+          <h2>Questions, answered</h2>
+          <div>{questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </section>
+      )}
       {children}
-      <Footer />
+      <Footer faq={!!questions} />
     </>
   );
 }

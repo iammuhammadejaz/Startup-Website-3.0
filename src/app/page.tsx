@@ -11,22 +11,20 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { PatchMaker } from "@/components/PatchMaker";
 import { QuoteLink } from "@/components/QuoteLink";
 import { artworkPages, pageFor, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { aboutPath, backings, company, mockupPath, patchTypes, services, site, steps } from "@/lib/site";
+import { aboutPath, backings, company, companyId, definition, faqs, mockupPath, patchTypes, services, site, steps } from "@/lib/site";
 import { featured, groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Says who we are in one line, so we aren't mistaken for companies with a similar name. */
-const who = `${site.name} is a custom patch company based in ${site.city}, Wyoming. We've made patches since ${company.since} and ship worldwide.`;
-
 // Tells Google who runs the site.
-const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url }, {
+const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, publisher: { "@id": companyId } }, {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": companyId,
   name: site.name,
-  description: who,
+  description: definition,
   foundingDate: company.since,
   url: site.url,
   logo: `${site.url}/logo.png`,
@@ -40,7 +38,7 @@ const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: 
     postalCode: site.zip,
     addressCountry: "US",
   },
-  sameAs: site.social.map(([, url]) => url),
+  sameAs: [...site.social.map(([, url]) => url), site.trustpilotUrl],
 }];
 
 export default function Home() {
@@ -51,7 +49,7 @@ export default function Home() {
       <main id="main">
         <Banner />
         <Facts facts={[["Minimum order", site.minimum], ["Turnaround", site.turnaround], ["Quote and mockup", "Free"], ["Shipping", "Worldwide"]]} />
-        <p className="wide-pad who">{who} <Link href={aboutPath}>About us</Link></p>
+        <p className="wide-pad who">{definition} <Link href={aboutPath}>About us</Link></p>
 
         <section className="band design" id="make">
           <div>
@@ -124,7 +122,7 @@ export default function Home() {
           <h2 id="r">Happy customers</h2>
           <ReviewSlider />
         </section>
-        <Closing title="Get your free quote" faqTitle="Questions, answered" />
+        <Closing title="Get your free quote" questions={faqs} />
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }} />
     </>
