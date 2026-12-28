@@ -4,9 +4,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Choice } from "@/components/Choice";
 import { sendDesign } from "@/lib/handoff";
+import type { PatchJob } from "@/lib/patch-pixels";
 import { openImage, saveImage } from "@/lib/save-image";
 import { mockupPath } from "@/lib/site";
-import { renderPatch, type BorderStyle, type Rgb } from "@/lib/stitch";
+import type { BorderStyle, Rgb } from "@/lib/stitch";
+import { stitchInBackground } from "@/lib/stitch-in-background";
 
 const S = 640;
 const shapes = ["Shield", "Circle", "Square", "Hexagon", "Cut to shape"] as const;
@@ -52,33 +54,15 @@ function layer() {
   el.width = el.height = S;
   return el.getContext("2d", { willReadFrequently: true })!;
 }
-const alpha = (c: CanvasRenderingContext2D) => {
-  const d = c.getImageData(0, 0, S, S).data;
-  const out = new Uint8Array(S * S);
-  for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 3];
-  return out;
-};
+const pixels = (c: CanvasRenderingContext2D) => c.getImageData(0, 0, S, S).data;
 
-/** A real patch is one solid piece, so close any gaps inside the outline. */
-function solid(mask: Uint8Array) {
-  const outside = new Uint8Array(S * S);
-  const queue = [0];
-  outside[0] = 1;
-  while (queue.length) {
-    const i = queue.pop()!;
-    const x = i % S;
-    for (const j of [x ? i - 1 : -1, x < S - 1 ? i + 1 : -1, i - S, i + S])
-      if (j >= 0 && j < S * S && !outside[j] && mask[j] < 255) {
-        outside[j] = 1;
-        queue.push(j);
-      }
-  }
-  return mask.map((v, i) => (outside[i] ? v : 255));
-}
+/** Resolves once the browser has shown the visitor's last click or keypress. */
+const painted = () => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done)));
 
-function draw(target: CanvasRenderingContext2D, weight: string, font: string, o: {
-  text: string; art: HTMLImageElement | null; shape: Shape; border: BorderStyle; fabric: string; thread: string; edge: string;
-}) {
+type Design = { text: string; art: HTMLImageElement | null; shape: Shape; border: BorderStyle; fabric: string; thread: string; edge: string };
+
+/** Lays the design out as flat shapes, ready for stitching. */
+function layOut(weight: string, font: string, o: Design): PatchJob {
   const area = areas[o.shape];
   const lines = o.text.split("\n").map((l) => l.trim()).filter(Boolean);
   const cut = o.shape === "Cut to shape";
@@ -123,11 +107,10 @@ function draw(target: CanvasRenderingContext2D, weight: string, font: string, o:
     outline.fill();
   }
 
-  const pixels = renderPatch({
-    w: S, h: S, shape: cut ? solid(alpha(outline)) : alpha(outline), text: alpha(text), art: artLayer?.getImageData(0, 0, S, S).data,
-    fabric: rgb(o.fabric), thread: rgb(o.thread), border: rgb(o.edge), borderStyle: o.border,
-  });
-  target.putImageData(new ImageData(pixels, S, S), 0, 0);
+  return {
+    size: S, outline: pixels(outline), text: pixels(text), art: artLayer ? pixels(artLayer) : undefined, cut,
+    fabric: rgb(o.fabric), thread: rgb(o.thread), edge: rgb(o.edge), border: o.border,
+  };
 }
 
 type Start = { text?: string; shape?: Shape; fabric?: string; thread?: string; edge?: string };
@@ -144,19 +127,28 @@ export function PatchMaker({ start = {} }: { start?: Start }) {
   const [thread, setThread] = useState(start.thread ?? "White");
   const [edge, setEdge] = useState(start.edge ?? "Gold");
 
+  // The newest design waiting to be drawn, and the drawing in progress. Quick changes in between are skipped.
+  const next = useRef<Design | null>(null);
+  const drawing = useRef<Promise<void> | null>(null);
+
   useEffect(() => {
-    let stale = false;
-    const frame = requestAnimationFrame(async () => {
-      const el = canvas.current;
-      if (!el) return;
-      const { fontFamily, fontWeight } = getComputedStyle(el);
-      await document.fonts.load(`${fontWeight} 100px ${fontFamily}`).catch(() => {});
-      if (!stale) draw(el.getContext("2d")!, fontWeight, fontFamily, { text, art, shape, border, fabric, thread, edge });
-    });
-    return () => {
-      stale = true;
-      cancelAnimationFrame(frame);
+    const drawAll = async () => {
+      while (next.current) {
+        await painted();
+        const el = canvas.current;
+        const design = next.current;
+        next.current = null;
+        if (!el) return;
+        const { fontFamily, fontWeight } = getComputedStyle(el);
+        await document.fonts.load(`${fontWeight} 100px ${fontFamily}`).catch(() => {});
+        const stitched = await stitchInBackground(layOut(fontWeight, fontFamily, design));
+        el.getContext("2d")!.putImageData(new ImageData(stitched, S, S), 0, 0);
+      }
     };
+    next.current = { text, art, shape, border, fabric, thread, edge };
+    drawing.current ??= drawAll().finally(() => {
+      drawing.current = null;
+    });
   }, [text, art, shape, border, fabric, thread, edge]);
 
   const load = (file?: File) => {
@@ -167,7 +159,8 @@ export function PatchMaker({ start = {} }: { start?: Start }) {
 
   const describe = () => `${shape}, text "${text.trim().replace(/\n/g, " / ")}"${art ? ", with my logo" : ""}, ${fabric} background, ${thread} thread, ${edge} ${border} border`;
 
-  const quote = () =>
+  const quote = async () => {
+    await drawing.current;
     canvas.current?.toBlob((blob) => {
       if (!blob) return;
       const details = `My design: ${describe()}.`;
@@ -175,9 +168,11 @@ export function PatchMaker({ start = {} }: { start?: Start }) {
       window.dispatchEvent(new CustomEvent("quote-design", { detail: { image, details, product: "Embroidered patches" } }));
       document.getElementById("quote")?.scrollIntoView();
     });
+  };
 
   /** Saves the design as a PNG with a clear background, then opens it in the mockup studio. */
-  const tryOn = () =>
+  const tryOn = async () => {
+    await drawing.current;
     canvas.current?.toBlob((blob) => {
       const el = canvas.current;
       if (!blob || !el) return;
@@ -189,6 +184,7 @@ export function PatchMaker({ start = {} }: { start?: Start }) {
       sendDesign({ image, details: describe() });
       router.push(mockupPath);
     }, "image/png");
+  };
 
   return (
     <div className="maker">
