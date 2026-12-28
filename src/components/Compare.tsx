@@ -23,7 +23,7 @@ export function Compare({ pair = "vector", eager }: { pair?: keyof typeof pairs;
   return (
     <div className="compare" style={{ "--at": `${at}%` } as React.CSSProperties}>
       <Image src={after[0]} alt={after[1]} width={1000} height={1000} sizes="(max-width: 1000px) 92vw, 620px" loading={loading} />
-      <Image className="before" src={before[0]} alt={before[1]} width={1000} height={1000} unoptimized loading={loading} />
+      <Image className="before" src={before[0]} alt={before[1]} width={1000} height={1000} sizes="(max-width: 1000px) 92vw, 620px" loading={loading} />
       <span>{before[2]}</span>
       <span>{after[2]}</span>
       <input type="range" min="0" max="100" value={at} aria-label={label} onChange={(e) => setAt(Number(e.target.value))} />

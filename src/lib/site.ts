@@ -4,7 +4,7 @@ export const site = {
   url: "https://www.patchmakers.us",
   email: "sales@patchmakers.us",
   phone: { label: "+1 (307) 400-8653", href: "tel:+13074008653" },
-  whatsapp: { label: "+44 7928 062002", href: "https://wa.me/447928062002" },
+  whatsapp: { label: "+44 7928 062002", href: "https://wa.me/447928062002", answeredBy: "sales team" },
   street: "1133 Wolcott St SPC 4",
   city: "Casper",
   region: "WY",

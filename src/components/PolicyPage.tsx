@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/Closing";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, patchPages, type ServicePage } from "@/lib/pages";
 import { site } from "@/lib/site";
@@ -30,6 +31,7 @@ export function PolicyPage({ title, intro, updated, path, children }: { title: s
         <article className="wide-pad legal">{children}</article>
         <Closing title="Get your free quote" />
       </main>
+      <Footer />
     </>
   );
 }
