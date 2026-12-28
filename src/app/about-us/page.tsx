@@ -5,7 +5,7 @@ import { Closing } from "@/components/Closing";
 import { Facts } from "@/components/Facts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TeamCards } from "@/components/TeamCards";
-import { artworkPages, cut, patchPages, shareImage, workPath, type ServicePage } from "@/lib/pages";
+import { artworkPages, patchPages, shareImage, work, workPath, type ServicePage } from "@/lib/pages";
 import { aboutPath, company, reasons, site } from "@/lib/site";
 
 const title = `About Us: Custom Patches Since ${company.since} | Patch Makers`;
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
 
-function Cut({ name, alt, sizes }: { name: Parameters<typeof cut>[0]; alt: string; sizes: string }) {
-  const { src, w, h } = cut(name, alt);
+function Patch({ name, alt, sizes }: { name: Parameters<typeof work>[0]; alt: string; sizes: string }) {
+  const { src, w, h } = work(name, alt);
   return <Image src={src} alt={alt} width={w} height={h} sizes={sizes} loading="eager" />;
 }
 
@@ -35,9 +35,9 @@ export default function AboutUs() {
             <p>We&rsquo;re Patch Makers. We turn logos, sketches and ideas into patches people are proud to wear.</p>
           </div>
           <div className="about-patches">
-            <Cut name="emb-one" alt="Embroidered tiger patch in an ornate frame" sizes="(max-width: 1000px) 40vw, 300px" />
-            <Cut name="chen-four" alt="Chenille avocado toast patch" sizes="(max-width: 1000px) 40vw, 300px" />
-            <Cut name="lea-two" alt="Round leather patch with a coffee cup" sizes="(max-width: 1000px) 34vw, 240px" />
+            <Patch name="embroidery/parrot" alt="Embroidered parrot in a striped shirt and bow tie" sizes="(max-width: 1000px) 40vw, 300px" />
+            <Patch name="chenille/tiger" alt="Roaring tiger chenille patch" sizes="(max-width: 1000px) 40vw, 300px" />
+            <Patch name="leather/northern-coast" alt="Round leather patch with an anchor and compass" sizes="(max-width: 1000px) 34vw, 240px" />
           </div>
         </section>
         <Facts facts={[["Founded", company.since], ["Team members", company.people], ["Happy customers", company.customers], ["Finished projects", company.projects]]} />
