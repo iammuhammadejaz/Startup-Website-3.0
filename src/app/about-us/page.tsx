@@ -6,7 +6,7 @@ import { Facts } from "@/components/Facts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TeamCards } from "@/components/TeamCards";
 import { artworkPages, patchPages, shareImage, work, workPath, type ServicePage } from "@/lib/pages";
-import { aboutPath, company, reasons, site } from "@/lib/site";
+import { aboutPath, company, definition, reasons, site } from "@/lib/site";
 
 const title = `About Us: Custom Patches Since ${company.since} | Patch Makers`;
 const description = `Patch Makers has made custom patches and artwork since ${company.since}. Read our story, see how we work and meet the team behind your order.`;
@@ -32,7 +32,7 @@ export default function AboutUs() {
         <section className="wide-pad about-top">
           <div>
             <h1>Making patches since {company.since}</h1>
-            <p>We&rsquo;re Patch Makers. We turn logos, sketches and ideas into patches people are proud to wear.</p>
+            <p>{definition} We turn logos, sketches and ideas into patches people are proud to wear.</p>
           </div>
           <div className="about-patches">
             <Patch name="embroidery/parrot" alt="Embroidered parrot in a striped shirt and bow tie" sizes="(max-width: 1000px) 40vw, 300px" />
@@ -70,7 +70,7 @@ export default function AboutUs() {
             <a className="btn light" href={site.whatsapp.href}>Chat on WhatsApp</a>
           </div>
         </section>
-        <Closing title="Tell us your idea" faqTitle="Questions, answered" />
+        <Closing title="Tell us your idea" />
       </main>
     </>
   );

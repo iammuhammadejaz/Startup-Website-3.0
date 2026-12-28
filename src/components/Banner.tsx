@@ -16,7 +16,9 @@ export function Banner() {
   return (
     <section className="banner">
       {patches.map(([file, alt, w, h]) => (
-        <Image key={file} src={`/cut/${file}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 1000px) 48vw, 24vw" loading="eager" />
+        <Image key={file} src={`/cut/${file}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 1000px) 48vw, 24vw" loading="eager"
+          // Only the largest picture is fetched first. "low" stops React from preloading the others.
+          fetchPriority={file === "chen-two" ? "high" : "low"} />
       ))}
       <div>
         <h1>Custom patches made from your artwork</h1>

@@ -9,6 +9,8 @@ import { aboutPath, contactPath, mockupPath } from "@/lib/site";
 type Item = { menu: string; path: string };
 
 export function SiteHeader({ patches, artwork, current }: { patches: Item[]; artwork: Item[]; current?: string }) {
+  // The homepage and the service pages have their own questions. Other pages link to the homepage's.
+  const hasFaq = !current || [...patches, ...artwork].some((p) => p.path === current);
   const [open, setOpen] = useState(false);
   const [list, setList] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -39,7 +41,7 @@ export function SiteHeader({ patches, artwork, current }: { patches: Item[]; art
   return (
     <header className="top" ref={bar} onKeyDown={(e) => e.key === "Escape" && close()}>
       <HomeLink aria-label="Patch Makers home" onClick={close}>
-        <Image src="/logo.png" alt="Patch Makers" width={517} height={306} loading="eager" />
+        <Image src="/logo.png" alt="Patch Makers" width={517} height={306} loading="eager" fetchPriority="low" />
       </HomeLink>
       <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
       <nav id="nav" aria-label="Main" data-open={open}>
@@ -55,7 +57,7 @@ export function SiteHeader({ patches, artwork, current }: { patches: Item[]; art
         <Link href="/our-work" onClick={close} aria-current={current === "/our-work" ? "page" : undefined}>See our work</Link>
         <Link href={mockupPath} onClick={close} aria-current={current === mockupPath ? "page" : undefined}>Mockup studio</Link>
         <Link href={aboutPath} onClick={close} aria-current={current === aboutPath ? "page" : undefined}>About us</Link>
-        <a href="#faq" onClick={close}>FAQ</a>
+        {hasFaq ? <a href="#faq" onClick={close}>FAQ</a> : <Link href="/#faq" onClick={close}>FAQ</Link>}
         <Link href={contactPath} onClick={close} aria-current={current === contactPath ? "page" : undefined}>Contact us</Link>
       </nav>
       <a className="btn" href="#quote" onClick={close}>Get a quote</a>

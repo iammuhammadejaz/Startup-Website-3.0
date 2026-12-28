@@ -48,7 +48,7 @@ export default function ContactUs() {
             ))}
           </ul>
         </section>
-        <Closing title="Send us a message" intro="Ask a question or tell us about your patches. If you don’t know the details yet, leave them blank." general faqTitle="Questions, answered" />
+        <Closing title="Send us a message" intro="Ask a question or tell us about your patches. If you don’t know the details yet, leave them blank." general />
       </main>
     </>
   );

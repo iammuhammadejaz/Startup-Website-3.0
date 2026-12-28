@@ -28,7 +28,7 @@ export function PolicyPage({ title, intro, updated, path, children }: { title: s
           <p>{intro} Last updated {updated}.</p>
         </section>
         <article className="wide-pad legal">{children}</article>
-        <Closing title="Get your free quote" faqTitle="Questions, answered" />
+        <Closing title="Get your free quote" />
       </main>
     </>
   );

@@ -26,7 +26,7 @@ export default function MockupStudioPage() {
           <p>See your logo on a t-shirt, hoodie or hat before you order. Upload it, move it where you want it, and save the picture for free.</p>
           <MockupStudio />
         </section>
-        <Closing title="Get your free quote" faqTitle="Questions, answered" />
+        <Closing title="Get your free quote" />
       </main>
     </>
   );

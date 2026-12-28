@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
           <h2>Changes and questions</h2>
           <p>If we change this policy, we&rsquo;ll update this page and the date at the top. For any question, email <a href={`mailto:${site.email}`}>{site.email}</a>, call <a href={site.phone.href}>{site.phone.label}</a> or write to us at {address}.</p>
         </article>
-        <Closing title="Get your free quote" faqTitle="Questions, answered" />
+        <Closing title="Get your free quote" />
       </main>
     </>
   );

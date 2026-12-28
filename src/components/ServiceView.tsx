@@ -5,7 +5,7 @@ import { Compare } from "@/components/Compare";
 import { Facts } from "@/components/Facts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, artworkSteps, home, pages, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { backings, site, steps } from "@/lib/site";
+import { backings, companyId, site, steps } from "@/lib/site";
 import { groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
@@ -18,7 +18,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
   const related = (isPatch ? patchPages : artworkPages).filter((p) => p !== page);
   const schema = [{
     "@context": "https://schema.org", "@type": "Service", name: page.title, description: page.description,
-    url: site.url + page.path, provider: { "@type": "Organization", name: site.name, url: site.url },
+    url: site.url + page.path, provider: { "@type": "Organization", "@id": companyId, name: site.name, url: site.url },
   }, {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [["Home", site.url], [page.menu, site.url + page.path]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
@@ -91,7 +91,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
           )}
         </section>
 
-        <Closing title={`Get a quote for ${page.menu.replace(/^(?!PVC|DTF)./, (c) => c.toLowerCase())}`} faqTitle="Questions, answered"
+        <Closing title={`Get a quote for ${page.menu.replace(/^(?!PVC|DTF)./, (c) => c.toLowerCase())}`}
           product={page.product} questions={page.faqs}>
           <section className="band s-related">
             <h2>{isPatch ? "Other patch types" : "Other artwork services"}</h2>

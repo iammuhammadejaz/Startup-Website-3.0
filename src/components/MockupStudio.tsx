@@ -199,7 +199,7 @@ export function MockupStudio() {
         <Choice legend="Position" name="spot" options={Object.keys(product.spots)} value={spot} onChange={goTo} />
         <label className="studio-size">
           <span>Size <output>about {nice(place.inches)}</output></span>
-          <input type="range" min={1} max={product.max} step={0.25} value={place.inches} aria-valuetext={`about ${nice(place.inches)}`} onChange={(e) => resize(+e.target.value)} />
+          <input type="range" aria-label="Patch size" min={1} max={product.max} step={0.25} value={place.inches} aria-valuetext={`about ${nice(place.inches)}`} onChange={(e) => resize(+e.target.value)} />
         </label>
         <Choice legend="Product color" name="product-color" options={Object.keys(colors)} value={color} onChange={setColor} swatches={colors} />
         <Choice legend="Background" name="backdrop" options={Object.keys(backdrops)} value={backdrop} onChange={setBackdrop} swatches={backdrops} />
