@@ -414,6 +414,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .legal h3 { font-size: 20px; margin: 22px 0 4px; }
 .legal ul, .legal ol { display: grid; gap: 8px; margin-top: 10px; padding-left: 22px; list-style: disc; }
 .legal ol { list-style: decimal; }
+.legal p + p, .legal ul + p, .legal ol + p { margin-top: 14px; }
 .legal table { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; }
 .legal th, .legal td { padding: 12px 16px 12px 0; border-bottom: 2px solid var(--accent); vertical-align: top; }
 .legal tbody th { font-weight: 500; }

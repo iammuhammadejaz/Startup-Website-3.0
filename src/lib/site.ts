@@ -79,12 +79,13 @@ export const faqs = [
 ];
 
 export const privacyPath = "/privacy-policy";
+export const termsPath = "/terms";
 export const refundPath = "/refund-policy";
 export const cancellationPath = "/cancellation-policy";
 export const paymentPath = "/payment-policy";
 export const shippingPath = "/shipping-policy";
 /** Linked at the bottom of every page. */
-export const policies = [["Refunds", refundPath], ["Cancellations", cancellationPath], ["Payments", paymentPath], ["Shipping", shippingPath], ["Privacy", privacyPath]] as const;
+export const policies = [["Terms", termsPath], ["Refunds", refundPath], ["Cancellations", cancellationPath], ["Payments", paymentPath], ["Shipping", shippingPath], ["Privacy", privacyPath]] as const;
 export const mockupPath = "/mockup-studio";
 export const aboutPath = "/about-us";
 export const contactPath = "/contact-us";
