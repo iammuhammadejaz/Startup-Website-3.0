@@ -5,7 +5,7 @@ import { Compare } from "@/components/Compare";
 import { Facts } from "@/components/Facts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, artworkSteps, home, pages, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { backings, companyId, site, steps } from "@/lib/site";
+import { backings, companyId, popularBacking, site, steps } from "@/lib/site";
 import { groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
@@ -81,12 +81,12 @@ export function ServiceView({ page }: { page: ServicePage }) {
           <h2>How it works</h2>
           <ol>{(isPatch ? steps : artworkSteps).map(([t, d]) => (
             <li key={t}><h3>{page.product === "DTF sheets" ? t.replace("patches", "sheets") : t}</h3>
-              <p>{page.product === "DTF sheets" && d.includes(site.turnaround) ? `Turnaround is ${site.dtf.turnaround} after you approve the design.` : d}</p></li>
+              <p>{page.product === "DTF sheets" && d.includes(site.turnaround) ? `DTF sheets arrive in ${site.dtf.turnaround} after you approve the design, production and shipping included.` : d}</p></li>
           ))}</ol>
           {isPatch && page.product !== "DTF sheets" && (
             <div className="backing">
               <h3>Pick a backing</h3>
-              <dl>{backings.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+              <dl>{backings.map(([t, d]) => <div key={t}><dt>{t}{t === popularBacking && <> <span>Most popular</span></>}</dt><dd>{d}</dd></div>)}</dl>
             </div>
           )}
         </section>

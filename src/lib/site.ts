@@ -51,6 +51,7 @@ export const backings = [
   ["Hook and loop", "Swap patches on and off uniforms and gear."],
   ["Peel and stick", "Temporary hold for events and displays."],
 ];
+export const popularBacking = "Iron-on";
 
 export const steps = [
   ["Send your idea", "A logo, a photo or a rough sketch is enough. Tell us the size and quantity."],

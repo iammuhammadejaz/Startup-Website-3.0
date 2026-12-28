@@ -110,6 +110,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .backing dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
 .backing div { border-top: 2px solid; padding-top: 12px; }
 .backing dt { font-weight: 700; font-size: 20px; }
+.backing dt span { display: inline-block; margin-left: 4px; padding: 3px 9px; border-radius: 999px; background: var(--accent); font-size: 14px; line-height: 1.3; vertical-align: 2px; white-space: nowrap; }
 
 
 .reviews { overflow: clip; }
