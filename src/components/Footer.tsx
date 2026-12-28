@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HomeLink } from "@/components/HomeLink";
 import { Mascot } from "@/components/Mascot";
 import { artworkPages, patchPages, workPath } from "@/lib/pages";
-import { aboutPath, contactPath, mockupPath, privacyPath, site } from "@/lib/site";
+import { aboutPath, contactPath, mockupPath, policies, site } from "@/lib/site";
 
 const icons: Record<string, React.ReactNode> = {
   Facebook: <path fill="currentColor" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1C16.6 3 15.6 3 14.5 3 12 3 10.3 4.5 10.3 7.2v2.4H7.5v3.2h2.8V21z" />,
@@ -69,7 +69,11 @@ export function Footer() {
         </div>
       </div>
 
-      <p className="foot-end"><span>&copy; {site.name}</span><Link href={privacyPath}>Privacy policy</Link><a href="#main">Back to top</a></p>
+      <div className="foot-end">
+        <span>&copy; {site.name}</span>
+        <nav aria-label="Policies"><ul>{policies.map(([name, path]) => <li key={path}><Link href={path}>{name}</Link></li>)}</ul></nav>
+        <a href="#main">Back to top</a>
+      </div>
     </footer>
   );
 }
