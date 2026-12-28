@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/Closing";
 import { Portfolio } from "@/components/Portfolio";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, patchPages, shareImage, workPath, type ServicePage } from "@/lib/pages";
 import { groups } from "@/lib/work";
@@ -28,6 +29,7 @@ export default function OurWork() {
         <div className="wide-pad folio-body"><Portfolio groups={groups} /></div>
         <Closing title="Get your free quote" />
       </main>
+      <Footer />
     </>
   );
 }

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Closing } from "@/components/Closing";
 import { Compare } from "@/components/Compare";
 import { Facts } from "@/components/Facts";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, artworkSteps, home, pages, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { backings, companyId, site, steps } from "@/lib/site";
+import { backings, companyId, popularBacking, site, steps } from "@/lib/site";
 import { groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
@@ -16,12 +17,13 @@ export function ServiceView({ page }: { page: ServicePage }) {
   const wide = page.product === "Graphic design";
   const folio = groups.find((g) => g.path === page.path);
   const related = (isPatch ? patchPages : artworkPages).filter((p) => p !== page);
+  const section = isPatch ? { name: "Patches", path: `${home}#patches` } : { name: "Artwork services", path: `${home}#services` };
   const schema = [{
     "@context": "https://schema.org", "@type": "Service", name: page.title, description: page.description,
     url: site.url + page.path, provider: { "@type": "Organization", "@id": companyId, name: site.name, url: site.url },
   }, {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [["Home", site.url], [page.menu, site.url + page.path]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+    itemListElement: [["Home", site.url], [section.name, site.url + section.path], [page.menu, site.url + page.path]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
   }];
   return (
     <>
@@ -30,7 +32,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
       <main id="main" style={{ "--tint": page.tint } as React.CSSProperties}>
         <section className="wide-pad s-hero">
           <div>
-            <nav aria-label="Breadcrumb"><Link href={home}>Home</Link> / <Link href={`${home}#${isPatch ? "patches" : "services"}`}>{isPatch ? "Patches" : "Artwork services"}</Link></nav>
+            <nav aria-label="Breadcrumb"><Link href={home}>Home</Link> / <Link href={section.path}>{section.name}</Link></nav>
             <h1>{page.h1}</h1>
             <p>{page.intro}</p>
             <a className="btn" href="#quote">Get a free quote</a>
@@ -81,12 +83,12 @@ export function ServiceView({ page }: { page: ServicePage }) {
           <h2>How it works</h2>
           <ol>{(isPatch ? steps : artworkSteps).map(([t, d]) => (
             <li key={t}><h3>{page.product === "DTF sheets" ? t.replace("patches", "sheets") : t}</h3>
-              <p>{page.product === "DTF sheets" && d.includes(site.turnaround) ? `Turnaround is ${site.dtf.turnaround} after you approve the design.` : d}</p></li>
+              <p>{page.product === "DTF sheets" && d.includes(site.turnaround) ? `DTF sheets arrive in ${site.dtf.turnaround} after you approve the design, production and shipping included.` : d}</p></li>
           ))}</ol>
           {isPatch && page.product !== "DTF sheets" && (
             <div className="backing">
               <h3>Pick a backing</h3>
-              <dl>{backings.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+              <dl>{backings.map(([t, d]) => <div key={t}><dt>{t}{t === popularBacking && <> <span>Most popular</span></>}</dt><dd>{d}</dd></div>)}</dl>
             </div>
           )}
         </section>
@@ -108,6 +110,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
           </section>
         </Closing>
       </main>
+      <Footer faq />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     </>
   );

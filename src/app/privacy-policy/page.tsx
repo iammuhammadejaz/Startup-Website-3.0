@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/Closing";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, patchPages, type ServicePage } from "@/lib/pages";
 import { address, privacyPath, site } from "@/lib/site";
@@ -94,6 +95,7 @@ export default function PrivacyPolicy() {
         </article>
         <Closing title="Get your free quote" />
       </main>
+      <Footer />
     </>
   );
 }

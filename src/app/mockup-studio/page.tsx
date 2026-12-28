@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/Closing";
 import { MockupStudio } from "@/components/MockupStudio";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, patchPages, shareImage, type ServicePage } from "@/lib/pages";
 import { mockupPath } from "@/lib/site";
@@ -28,6 +29,7 @@ export default function MockupStudioPage() {
         </section>
         <Closing title="Get your free quote" />
       </main>
+      <Footer />
     </>
   );
 }

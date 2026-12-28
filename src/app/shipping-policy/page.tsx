@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Email, PolicyPage, policyMetadata } from "@/components/PolicyPage";
-import { refundPath, shippingPath } from "@/lib/site";
+import { refundPath, shippingPath, site } from "@/lib/site";
 
 export const metadata = policyMetadata("Shipping Policy", "How long Patch Makers orders take to arrive, how shipping is priced, tracking, customs, delays and lost or damaged parcels.", shippingPath);
 
@@ -8,6 +8,7 @@ export default function ShippingPolicy() {
   return (
     <PolicyPage title="Shipping policy" intro="Delivery times, costs, tracking and customs." updated="December 29, 2026" path={shippingPath}>
       <p>Most orders reach you in 8 to 10 business days, with production and shipping included. We ship to the USA, Canada and worldwide.</p>
+      <p>DTF sheet orders arrive in {site.dtf.turnaround}, production and shipping included.</p>
 
       <h2>Timeline</h2>
       <ul>

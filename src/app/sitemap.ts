@@ -7,6 +7,8 @@ const launch = "2026-12-28";
 const changed: Record<string, string> = {
   "": "2026-12-29",
   [aboutPath]: "2026-12-29",
+  [contactPath]: "2026-12-29",
+  ...Object.fromEntries(pages.map((p) => [p.path, "2026-12-29"])),
   ...Object.fromEntries(policies.map(([, path]) => [path, "2026-12-29"])),
   [privacyPath]: "2026-12-24",
 };

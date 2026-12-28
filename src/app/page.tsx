@@ -5,13 +5,14 @@ import { Banner } from "@/components/Banner";
 import { Closing } from "@/components/Closing";
 import { Compare } from "@/components/Compare";
 import { Facts } from "@/components/Facts";
+import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { ReviewSlider } from "@/components/ReviewSlider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PatchMaker } from "@/components/PatchMaker";
 import { QuoteLink } from "@/components/QuoteLink";
 import { artworkPages, pageFor, patchPages, workPath, type ServicePage } from "@/lib/pages";
-import { aboutPath, backings, company, companyId, definition, faqs, mockupPath, patchTypes, services, site, steps } from "@/lib/site";
+import { aboutPath, backings, company, companyId, definition, faqs, mockupPath, patchTypes, services, site, steps, team } from "@/lib/site";
 import { featured, groups } from "@/lib/work";
 
 const links = (list: ServicePage[]) => list.map(({ menu, path }) => ({ menu, path }));
@@ -26,10 +27,14 @@ const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: 
   name: site.name,
   description: definition,
   foundingDate: company.since,
+  founder: { "@type": "Person", name: team[0].name, jobTitle: team[0].role },
   url: site.url,
   logo: `${site.url}/logo.png`,
   email: site.email,
   telephone: site.phone.href.replace("tel:", ""),
+  contactPoint: [site.phone, site.whatsapp].map(({ href }) => ({
+    "@type": "ContactPoint", contactType: "sales", telephone: href.replace(/^\D+/, "+"), email: site.email,
+  })),
   address: {
     "@type": "PostalAddress",
     streetAddress: site.street,
@@ -124,6 +129,7 @@ export default function Home() {
         </section>
         <Closing title="Get your free quote" questions={faqs} />
       </main>
+      <Footer faq />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }} />
     </>
   );

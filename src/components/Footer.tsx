@@ -14,8 +14,8 @@ const icons: Record<string, React.ReactNode> = {
   TikTok: <path fill="currentColor" d="M12.8 3h3.1c.2 2.2 1.6 3.9 3.9 4.1v3.1c-1.5 0-2.8-.5-3.9-1.3v6.3a5.7 5.7 0 1 1-5.7-5.7l.8.1v3.2a2.6 2.6 0 1 0 1.8 2.4z" />,
 };
 
-/** Quote card, links and contact details, at the end of every page. */
-export function Footer({ faq }: { faq: boolean }) {
+/** Quote card, links and contact details, at the end of every page. "faq" says whether the page has its own questions. */
+export function Footer({ faq = false }: { faq?: boolean }) {
   return (
     <footer className="foot">
       <div className="foot-card">
@@ -62,7 +62,7 @@ export function Footer({ faq }: { faq: boolean }) {
           <h3>Talk to us</h3>
           <dl>
             <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href={site.whatsapp.href}>{site.whatsapp.label}</a></dd></div>
+            <div><dt>WhatsApp ({site.whatsapp.answeredBy})</dt><dd><a href={site.whatsapp.href}>{site.whatsapp.label}</a></dd></div>
             <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             <div><dt>Address</dt><dd>{site.street}<br />{site.city}, {site.region} {site.zip}</dd></div>
           </dl>

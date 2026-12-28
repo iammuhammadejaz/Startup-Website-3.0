@@ -1,8 +1,7 @@
-import { Footer } from "@/components/Footer";
 import { QuoteForm } from "@/components/QuoteForm";
 import { address, site } from "@/lib/site";
 
-/** Quote form and footer, shared by every page, with the page's own questions if it has any. */
+/** Quote form, shared by every page, with the page's own questions if it has any. */
 export function Closing({ title, intro, general, product, questions, children }: {
   title: string; intro?: string;
   /** On the contact page: the form also takes questions, and the page already lists the contact details. */
@@ -24,7 +23,7 @@ export function Closing({ title, intro, general, product, questions, children }:
             </ol>
           ) : <ul className="contact">
             <li><a href={site.phone.href}>{site.phone.label}</a></li>
-            <li><a href={site.whatsapp.href}>WhatsApp {site.whatsapp.label}</a></li>
+            <li><a href={site.whatsapp.href}>WhatsApp {site.whatsapp.label}</a> <small>({site.whatsapp.answeredBy})</small></li>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>{address}</li>
           </ul>}
@@ -38,7 +37,6 @@ export function Closing({ title, intro, general, product, questions, children }:
         </section>
       )}
       {children}
-      <Footer faq={!!questions} />
     </>
   );
 }

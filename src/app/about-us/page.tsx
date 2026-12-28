@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/Closing";
 import { Facts } from "@/components/Facts";
+import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TeamCards } from "@/components/TeamCards";
 import { artworkPages, patchPages, shareImage, work, workPath, type ServicePage } from "@/lib/pages";
@@ -72,6 +73,7 @@ export default function AboutUs() {
         </section>
         <Closing title="Tell us your idea" />
       </main>
+      <Footer />
     </>
   );
 }

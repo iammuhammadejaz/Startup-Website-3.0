@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { requestQuote, type QuoteState } from "@/app/actions";
 import { backings, generalQuestion, patchTypes, privacyPath, services, site } from "@/lib/site";
 
 export function QuoteForm({ product: initial = "", general }: { product?: string; general?: boolean }) {
-  const [state, action, pending] = useActionState<QuoteState, FormData>(requestQuote, null);
+  // Used when the form is sent before the page's code has loaded. It also gives the form its method="post" and action.
+  const [early, action] = useActionState<QuoteState, FormData>(requestQuote, null);
+  const [answer, setAnswer] = useState<QuoteState>(null);
+  const [pending, startTransition] = useTransition();
+  const state = answer ?? early;
   const [product, setProduct] = useState(initial);
   const [fileError, setFileError] = useState("");
   const file = useRef<HTMLInputElement>(null);
@@ -60,11 +64,21 @@ export function QuoteForm({ product: initial = "", general }: { product?: string
   return (
     <form
       className="form"
+      action={action}
       onSubmit={(e) => {
         // Submitting by hand keeps what people typed if something goes wrong.
         e.preventDefault();
         const data = new FormData(e.currentTarget);
-        startTransition(() => action(data));
+        startTransition(async () => {
+          let result: QuoteState;
+          try {
+            result = await requestQuote(null, data);
+          } catch {
+            // No connection, or the server didn't answer.
+            result = { ok: false, message: `We couldn't send your ${asking ? "message" : "request"}. Check your connection and try again, or email ${site.email}.` };
+          }
+          startTransition(() => setAnswer(result));
+        });
       }}
     >
       <label className="wide">
