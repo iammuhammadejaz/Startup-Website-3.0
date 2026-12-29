@@ -313,7 +313,7 @@ export const pages: ServicePage[] = [
     h1: "Graphic design",
     intro: "No artwork yet? Tell us about your brand and what you need. We'll design it from scratch and supply it ready to print or post.",
     hero: work("graphic-design/terravita", "Brand design for a coffee roastery, with the logo on mugs, a T-shirt, a shop wall and business cards"),
-    facts: [["Basic designs", "1–3 days"], ["Detailed projects", "Up to a week"], ["Formats", "AI, PDF, PNG, SVG"], ["Quote", "Free"]],
+    facts: [["Turnaround", "1–3 days, detailed projects up to a week"], ["Formats", "AI, PDF, PNG, SVG"], ["Revisions", "2 rounds included"], ["Quote", "Free"]],
     choicesTitle: "What we design",
     choices: [
       ["Logos", "A mark that works on a patch, a sign and a phone."],
@@ -334,7 +334,7 @@ export const pages: ServicePage[] = [
     ],
     faqs: [      ["What if I don't know what I want?", "That's fine. Tell us about your business, who your customers are and any designs you like. We can then suggest ideas, styles and colors based on your brand or industry, and you choose the direction."],
       ["Is the work original?", "Yes. We design from scratch for your brand and audience, not from a ready-made template. The more you tell us about what makes your business different, the more personal the result will be."],
-      ["Can I ask for changes?", "Yes. We revise the design based on your feedback. It helps to be specific, for example \"make the name larger\" or \"try a darker blue\". If several people need to approve it, collect their comments and send them together."],
+      ["Can I ask for changes?", "Yes. Up to 2 rounds of revisions are included. It helps to be specific, for example \"make the name larger\" or \"try a darker blue\". If several people need to approve it, collect their comments and send them together."],
       ["Which files will I get?", "Usually AI, PDF, PNG, JPG and SVG. That covers printing, websites and social media. Keep the AI or SVG file safe, because it's the one to use for large prints. Tell us if you need something else."],
     ],
   },
