@@ -36,7 +36,7 @@ export default function ContactUs() {
       <main id="main">
         <section className="wide-pad contact-top">
           <h1>Contact us</h1>
-          <p>Got a question, an idea or a tight deadline? Get in touch the way that suits you.</p>
+          <p>Got a question, an idea or a tight deadline? Get in touch the way that suits you.<br /><b>Business hours:</b> {site.hours}. <b>Chat support:</b> {site.chat}.</p>
           <ul>
             {ways.map((w) => (
               <li key={w.name}>

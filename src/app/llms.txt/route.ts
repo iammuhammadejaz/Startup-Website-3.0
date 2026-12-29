@@ -15,6 +15,7 @@ export function GET() {
 - Minimum order: ${site.minimum} for patches, ${site.dtf.minimum} for DTF sheets.
 - Delivery: patches arrive in ${site.turnaround} and DTF sheets in ${site.dtf.turnaround} after the design is approved, production and shipping included.
 - Backings: ${backings.map(([name]) => name.toLowerCase()).join(", ")}.
+- Business hours: ${site.hours}. Chat support: ${site.chat}.
 - Phone: ${site.phone.label}
 - WhatsApp (${site.whatsapp.answeredBy}): ${site.whatsapp.label}
 - Email: ${site.email}

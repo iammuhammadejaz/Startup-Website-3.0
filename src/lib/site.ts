@@ -11,6 +11,8 @@ export const site = {
   zip: "82601",
   minimum: "10 pieces",
   turnaround: "8–10 business days",
+  hours: "9 am to 5 pm Eastern Time",
+  chat: "24/7 on WhatsApp",
   /** How soon a quote request gets its price. */
   quoteTime: "1–2 hours during business hours",
   // Both times cover production and shipping. DTF sheets have their own numbers.
@@ -127,7 +129,7 @@ export const reasons = [
   ["Quick turnaround", `Patches arrive in ${site.turnaround} after you approve the design, production and shipping included.`],
   ["Reliable shipping", "Packed with care and sent to your door, in the US or worldwide."],
   ["Satisfaction guaranteed", "Ask for changes to your mockup until it looks right."],
-  ["24/7 customer service", "Message us at any time by phone, WhatsApp or email."],
+  ["24/7 chat support", `Message us on WhatsApp at any time. Our business hours are ${site.hours}.`],
   ["Artwork help included", "No finished design? A sketch, a photo or an idea is enough."],
 ];
 
