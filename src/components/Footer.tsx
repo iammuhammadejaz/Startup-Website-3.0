@@ -64,6 +64,8 @@ export function Footer({ faq = false }: { faq?: boolean }) {
             <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a></dd></div>
             <div><dt>WhatsApp ({site.whatsapp.answeredBy})</dt><dd><a href={site.whatsapp.href}>{site.whatsapp.label}</a></dd></div>
             <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt>Business hours</dt><dd>{site.hours}</dd></div>
+            <div><dt>Chat support</dt><dd>{site.chat}</dd></div>
             <div><dt>Address</dt><dd>{site.street}<br />{site.city}, {site.region} {site.zip}</dd></div>
           </dl>
         </div>

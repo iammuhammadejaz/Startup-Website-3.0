@@ -149,6 +149,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .quote h2 { margin-bottom: 18px; }
 .quote p { font-size: 20px; }
 .quote .soon { margin-top: 12px; font-weight: 700; }
+.quote .hours { margin-top: 4px; font-size: 17px; }
 .contact { margin-top: 24px; font-size: 21px; font-weight: 600; }
 .faq { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; }
 .faq details { background: var(--mist); border-radius: 16px; margin-bottom: 10px; padding-inline: 22px; }
@@ -378,7 +379,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .foot .foot-social a:hover { background: var(--ink); color: #fff; translate: 0 -3px; }
 .foot dl { display: grid; gap: 12px; }
 .foot dt { font-size: 15px; color: #47585b; }
-.foot dd { font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.foot dd { max-width: 11.5em; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
 .foot dd a { padding-block: 3px 6px; }
 .foot-end ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .foot-end { max-width: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 24px 30px; border-top: 2px solid var(--accent); font-size: 16px; }
@@ -550,7 +551,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .contact-top li a:focus-visible { outline-color: #fff; }
 .contact-top svg { transition: scale .3s cubic-bezier(.2, .8, .3, 1); }
 .contact-top li > :hover svg { scale: 1.18; }
-.contact-top b { margin-top: 40px; font-size: 26px; font-weight: 800; line-height: 1.15; }
+.contact-top li b { margin-top: 40px; font-size: 26px; font-weight: 800; line-height: 1.15; }
 .contact-top li span { margin-top: 6px; overflow-wrap: anywhere; }
 .contact-next { display: grid; gap: 14px; margin-top: 30px; padding-left: 24px; list-style: decimal; font-size: 19px; }
 .contact-next li { padding-left: 6px; max-width: 36ch; }
@@ -566,7 +567,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
   .contact-top ul { grid-template-columns: 1fr; gap: 10px; }
   .contact-top li > * { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; padding: 16px 20px; }
   .contact-top svg { grid-row: span 2; align-self: center; }
-  .contact-top b { margin: 0; font-size: 21px; }
+  .contact-top li b { margin: 0; font-size: 21px; }
   .contact-top li span { margin: 0; }
 }
 
