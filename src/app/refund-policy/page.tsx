@@ -33,8 +33,7 @@ export default function RefundPolicy() {
       </ul>
 
       <h2>Digitizing, vector art and graphic design</h2>
-      <p>All three services include up to 2 rounds of revisions.</p>
-      <p>For digitizing and vector art, once you have received and accepted the final files, they cannot be refunded. If the files do not match the brief you gave us, tell us within 7 days and we will fix them or refund the service.</p>
+      <p>All three services include up to 2 rounds of revisions. Once you have received and accepted the final files, they cannot be refunded. If the files do not match the brief you gave us, tell us within 7 days and we will fix them or refund the service.</p>
 
       <h2>Refund timing</h2>
       <p>Approved refunds go back to the original payment method within 5 to 10 business days. Your bank or card provider may need extra time to show it.</p>
