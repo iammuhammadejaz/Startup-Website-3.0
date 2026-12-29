@@ -189,7 +189,7 @@ export const pages: ServicePage[] = [
       ["What is the minimum order?", `The minimum is ${site.minimum}. Your patches arrive in ${site.turnaround} after you approve the design, production and shipping included. Tell us how many you need and we'll include the price in your quote.`],
       ["Which backings can I choose?", "Iron-on, sew-on, hook and loop, or peel and stick. Iron-on is the most popular. Tell us what the patch is for and we'll recommend one."],
       ["Can I choose the shape and size?", "Yes. Circles, squares, shields and custom outlines are all possible. Send us the shape and size you need and we'll show it in your mockup. If your design has very small text, we'll tell you when a slightly larger patch would read better."],
-      ["Can I see a sample first?", "Yes, and it's free. We can make a sample patch so you can check the colors, size and detail before the full order goes ahead. Just ask for it in the quote form."],
+      ["Can I see a sample first?", "Yes. We make a sample patch and send you photos of it for free, so you can check the colors, size and detail before the full order goes ahead. If you'd like the sample in your hands, you only pay the shipping. Just ask for it in the quote form."],
     ],
   },
   {

@@ -12,7 +12,7 @@ export const site = {
   minimum: "10 pieces",
   turnaround: "8–10 business days",
   /** How soon a quote request gets its price. */
-  quoteTime: "1–2 hours",
+  quoteTime: "1–2 hours during business hours",
   // Both times cover production and shipping. DTF sheets have their own numbers.
   dtf: { minimum: "25 pieces", turnaround: "6–7 business days" },
   trustpilotUrl: "https://www.trustpilot.com/review/patchmakers.us",
@@ -81,7 +81,7 @@ export const reviews: { name: string; text: string; photo?: string }[] = [
 export const faqs = [
   ["What is the minimum order?", `The minimum is ${site.minimum} for patches and ${site.dtf.minimum} for DTF sheets. Tell us how many you need in the quote form and we'll include the price. If you might reorder later, mention that too.`],
   ["How long will my order take?", `Patches arrive in ${site.turnaround} and DTF sheets arrive in ${site.dtf.turnaround} after you approve the design, production and shipping included. Digitizing and vector files are typically ready in 2–4 hours. The clock starts at your approval, so a quick reply to the mockup helps.`],
-  ["Can I see a sample first?", "Yes, and it's free. We can make a sample patch so you can check the quality, colors and size before the full order goes ahead. You'll also get a free digital mockup with your quote, and you can ask for changes until it looks right."],
+  ["Can I see a sample first?", "Yes. We make a sample patch and send you photos of it for free, so you can check the quality, colors and size before the full order goes ahead. If you'd like the sample in your hands, you only pay the shipping. You'll also get a free digital mockup with your quote, and you can ask for changes until it looks right."],
   ["What if I only have a rough sketch?", "That's fine. Design help is free, and we can work from a drawing, a photo or just an idea. Tell us what the patch is for and any colors or words it should include, and we'll turn it into a mockup for you to approve."],
   ["Which file formats do you accept?", "Most formats, including JPG, PNG, PDF, AI, EPS and PSD. A vector file or a large, sharp image gives the best result. If yours is small or blurry, send it anyway and we'll tell you whether it needs to be redrawn first."],
   ["Can you handle a rush order?", "We offer express service for urgent orders. Put your deadline in the quote form, along with the quantity and where it's going. We'll check it and tell you whether we can meet it before you go ahead."],

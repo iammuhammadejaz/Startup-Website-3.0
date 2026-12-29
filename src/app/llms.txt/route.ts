@@ -10,7 +10,8 @@ export function GET() {
 
 > ${definition}
 
-- Prices: by quote only, based on size, quantity and design complexity. Bigger orders get a lower price per patch. Quotes, mockups and sample patches are free, a quote request gets its price within ${site.quoteTime}, and there is no checkout on the website.
+- Prices: by quote only, based on size, quantity and design complexity. Bigger orders get a lower price per patch. Quotes and mockups are free, a quote request gets its price within ${site.quoteTime}, and there is no checkout on the website.
+- Samples: photos of a sample patch are free. To receive the sample itself, the customer pays the shipping.
 - Minimum order: ${site.minimum} for patches, ${site.dtf.minimum} for DTF sheets.
 - Delivery: patches arrive in ${site.turnaround} and DTF sheets in ${site.dtf.turnaround} after the design is approved, production and shipping included.
 - Backings: ${backings.map(([name]) => name.toLowerCase()).join(", ")}.
