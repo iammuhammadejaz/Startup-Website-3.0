@@ -11,7 +11,9 @@ export const site = {
   zip: "82601",
   minimum: "10 pieces",
   turnaround: "8–10 business days",
-  // DTF sheets have their own numbers.
+  /** How soon a quote request gets its price. */
+  quoteTime: "1–2 hours during business hours",
+  // Both times cover production and shipping. DTF sheets have their own numbers.
   dtf: { minimum: "25 pieces", turnaround: "6–7 business days" },
   trustpilotUrl: "https://www.trustpilot.com/review/patchmakers.us",
   reviewsUrl: "https://www.facebook.com/patchmakersofficial/reviews",
@@ -56,8 +58,15 @@ export const popularBacking = "Iron-on";
 export const steps = [
   ["Send your idea", "A logo, a photo or a rough sketch is enough. Tell us the size and quantity."],
   ["Approve the mockup", "We send a free quote and a digital mockup. Ask for changes until it looks right."],
-  ["We make your patches", `Turnaround is ${site.turnaround} after you approve the design.`],
+  ["We make your patches", `Patches arrive in ${site.turnaround} after you approve the design, production and shipping included.`],
   ["Delivered to you", "Packed and shipped to your door, in the US or worldwide."],
+];
+
+/** What a quote depends on. Keep this in step with the payment policy. */
+export const priceFactors = [
+  ["Size", "A larger patch uses more material."],
+  ["Quantity", "Bigger orders get a lower price per patch."],
+  ["Design complexity", "More colors and fine detail take more work."],
 ];
 
 // "photo" is optional. Without one, the customer's initials are shown.
@@ -71,12 +80,14 @@ export const reviews: { name: string; text: string; photo?: string }[] = [
 
 export const faqs = [
   ["What is the minimum order?", `The minimum is ${site.minimum} for patches and ${site.dtf.minimum} for DTF sheets. Tell us how many you need in the quote form and we'll include the price. If you might reorder later, mention that too.`],
-  ["How long will my order take?", `Patches take ${site.turnaround} and DTF sheets take ${site.dtf.turnaround}, after you approve the design. Digitizing and vector files are typically ready in 2–4 hours. The clock starts at your approval, so a quick reply to the mockup helps.`],
-  ["Can I see a sample first?", "Yes. We can make a sample patch so you can check the quality, colors and size before the full order goes ahead. You'll also get a free digital mockup with your quote, and you can ask for changes until it looks right."],
+  ["How long will my order take?", `Patches arrive in ${site.turnaround} and DTF sheets arrive in ${site.dtf.turnaround} after you approve the design, production and shipping included. Digitizing and vector files are typically ready in 2–4 hours. The clock starts at your approval, so a quick reply to the mockup helps.`],
+  ["Can I see a sample first?", "Yes. We make a sample patch and send you photos of it for free, so you can check the quality, colors and size before the full order goes ahead. If you'd like the sample in your hands, you only pay the shipping. You'll also get a free digital mockup with your quote, and you can ask for changes until it looks right."],
   ["What if I only have a rough sketch?", "That's fine. Design help is free, and we can work from a drawing, a photo or just an idea. Tell us what the patch is for and any colors or words it should include, and we'll turn it into a mockup for you to approve."],
   ["Which file formats do you accept?", "Most formats, including JPG, PNG, PDF, AI, EPS and PSD. A vector file or a large, sharp image gives the best result. If yours is small or blurry, send it anyway and we'll tell you whether it needs to be redrawn first."],
   ["Can you handle a rush order?", "We offer express service for urgent orders. Put your deadline in the quote form, along with the quantity and where it's going. We'll check it and tell you whether we can meet it before you go ahead."],
   ["Where are the patches made?", "Our office is in Wyoming, USA, and our production houses are in Pakistan and China. This helps us offer custom work at competitive prices. We ship worldwide, and you'll deal with our team from the first quote to delivery."],
+  ["Why don't you list fixed prices?", `Every patch is made to order, so one fixed price wouldn't be right for everyone. The price depends on the size, the quantity and how complex the design is. Send us those details and you'll get your price within ${site.quoteTime}, so you know the cost before you decide.`],
+  ["What makes a patch cost more?", "A larger size, a more complex design with more colors or stitching, and a smaller order all raise the price per patch. The backing and border you choose can affect it, too. If you have a budget in mind, put it in the quote form."],
   ["How do I pay?", "We accept PayPal and all major credit and debit cards. There's no checkout on this website: we send you a free quote first, and you only go ahead when you're happy with the price and the design."],
 ];
 
@@ -113,7 +124,7 @@ export const reasons = [
   ["Free quote and mockup", "See the price and the design before you decide anything."],
   ["Made your way", "Choose the material, shape, size, border and thread colors."],
   ["A backing that lasts", "Iron-on, sew-on, hook and loop, or peel and stick."],
-  ["Quick turnaround", `Patches are ready in ${site.turnaround} once you approve the design.`],
+  ["Quick turnaround", `Patches arrive in ${site.turnaround} after you approve the design, production and shipping included.`],
   ["Reliable shipping", "Packed with care and sent to your door, in the US or worldwide."],
   ["Satisfaction guaranteed", "Ask for changes to your mockup until it looks right."],
   ["24/7 customer service", "Message us at any time by phone, WhatsApp or email."],

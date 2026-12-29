@@ -4,6 +4,7 @@ import { Closing } from "@/components/Closing";
 import { Compare } from "@/components/Compare";
 import { Facts } from "@/components/Facts";
 import { Footer } from "@/components/Footer";
+import { Pricing } from "@/components/Pricing";
 import { SiteHeader } from "@/components/SiteHeader";
 import { artworkPages, artworkSteps, home, pages, patchPages, workPath, type ServicePage } from "@/lib/pages";
 import { backings, companyId, popularBacking, site, steps } from "@/lib/site";
@@ -92,6 +93,8 @@ export function ServiceView({ page }: { page: ServicePage }) {
             </div>
           )}
         </section>
+
+        {isPatch && page.product !== "DTF sheets" && <Pricing />}
 
         <Closing title={`Get a quote for ${page.menu.replace(/^(?!PVC|DTF)./, (c) => c.toLowerCase())}`}
           product={page.product} questions={page.faqs}>
