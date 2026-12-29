@@ -15,6 +15,7 @@ export function Closing({ title, intro, general, product, questions, children }:
         <div>
           <h2>{title}</h2>
           <p>{intro ?? "Tell us what you have in mind. If you don’t know the details yet, leave them blank."}</p>
+          {!general && <p className="soon">Get your price within {site.quoteTime}.</p>}
           {general ? (
             <ol className="contact-next">
               <li><b>We read it and reply</b> with an answer or a free quote.</li>

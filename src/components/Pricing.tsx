@@ -1,4 +1,4 @@
-import { priceFactors } from "@/lib/site";
+import { priceFactors, site } from "@/lib/site";
 
 /** Explains what a quote depends on. The site never shows prices. */
 export function Pricing() {
@@ -7,7 +7,8 @@ export function Pricing() {
       <div>
         <h2>How pricing works</h2>
         <p>Every quote is based on three things: size, quantity and design complexity. The more you order, the lower the price per patch.</p>
-        <p>Send your logo and we&rsquo;ll reply with an exact price and a free mockup.</p>
+        <p>Send your logo and we&rsquo;ll reply with an exact price and a free mockup. Want to check the quality first? Ask for a free sample patch.</p>
+        <p><b>Get your price within {site.quoteTime}.</b></p>
         <a className="btn" href="#quote">Get my price</a>
       </div>
       <dl>{priceFactors.map(([name, why]) => <div key={name}><dt>{name}</dt><dd>{why}</dd></div>)}</dl>
