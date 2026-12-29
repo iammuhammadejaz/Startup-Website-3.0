@@ -11,7 +11,7 @@ export const site = {
   zip: "82601",
   minimum: "10 pieces",
   turnaround: "8–10 business days",
-  hours: "9 am to 5 pm Eastern Time",
+  hours: "9 am to 5 pm Eastern Time, 7 days a week",
   chat: "24/7 on WhatsApp",
   /** How soon a quote request gets its price. */
   quoteTime: "1–2 hours during business hours",
@@ -90,6 +90,7 @@ export const faqs = [
   ["Where are the patches made?", "Our office is in Wyoming, USA, and our production houses are in Pakistan and China. This helps us offer custom work at competitive prices. We ship worldwide, and you'll deal with our team from the first quote to delivery."],
   ["Why don't you list fixed prices?", `Every patch is made to order, so one fixed price wouldn't be right for everyone. The price depends on the size, the quantity and how complex the design is. Send us those details and you'll get your price within ${site.quoteTime}, so you know the cost before you decide.`],
   ["What makes a patch cost more?", "A larger size, a more complex design with more colors or stitching, and a smaller order all raise the price per patch. The backing and border you choose can affect it, too. If you have a budget in mind, put it in the quote form."],
+  ["Is there a setup fee?", "No, setup is free. Your quote shows the exact price for your size, quantity and design before you decide."],
   ["How do I pay?", "We accept PayPal and all major credit and debit cards. There's no checkout on this website: we send you a free quote first, and you only go ahead when you're happy with the price and the design."],
 ];
 
