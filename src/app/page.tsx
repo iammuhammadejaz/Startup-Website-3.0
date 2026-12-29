@@ -10,6 +10,7 @@ import { Gallery } from "@/components/Gallery";
 import { ReviewSlider } from "@/components/ReviewSlider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PatchMaker } from "@/components/PatchMaker";
+import { Pricing } from "@/components/Pricing";
 import { QuoteLink } from "@/components/QuoteLink";
 import { artworkPages, pageFor, patchPages, workPath, type ServicePage } from "@/lib/pages";
 import { aboutPath, backings, company, companyId, definition, faqs, mockupPath, patchTypes, services, site, steps, team } from "@/lib/site";
@@ -123,6 +124,8 @@ export default function Home() {
             <dl>{backings.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
           </div>
         </section>
+
+        <Pricing />
 
         <section className="band reviews" aria-labelledby="r">
           <h2 id="r">Happy customers</h2>

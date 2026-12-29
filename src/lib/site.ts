@@ -60,6 +60,13 @@ export const steps = [
   ["Delivered to you", "Packed and shipped to your door, in the US or worldwide."],
 ];
 
+/** What a quote depends on. Keep this in step with the payment policy. */
+export const priceFactors = [
+  ["Size", "A larger patch uses more material."],
+  ["Quantity", "Bigger orders get a lower price per patch."],
+  ["Design complexity", "More colors and fine detail take more work."],
+];
+
 // "photo" is optional. Without one, the customer's initials are shown.
 export const reviews: { name: string; text: string; photo?: string }[] = [
   { name: "Stephanie Padilla", photo: "/reviews/stephanie-padilla.webp", text: "The custom patches they created were exactly what I needed. They were high quality, very reasonably priced and arrived sooner than I expected." },
@@ -77,6 +84,8 @@ export const faqs = [
   ["Which file formats do you accept?", "Most formats, including JPG, PNG, PDF, AI, EPS and PSD. A vector file or a large, sharp image gives the best result. If yours is small or blurry, send it anyway and we'll tell you whether it needs to be redrawn first."],
   ["Can you handle a rush order?", "We offer express service for urgent orders. Put your deadline in the quote form, along with the quantity and where it's going. We'll check it and tell you whether we can meet it before you go ahead."],
   ["Where are the patches made?", "Our office is in Wyoming, USA, and our production houses are in Pakistan and China. This helps us offer custom work at competitive prices. We ship worldwide, and you'll deal with our team from the first quote to delivery."],
+  ["Why don't you list fixed prices?", "Every patch is made to order, so one fixed price wouldn't be right for everyone. The price depends on the size, the quantity and how complex the design is. Send us those details and we'll reply with an exact price and a free mockup, so you know the cost before you decide."],
+  ["What makes a patch cost more?", "A larger size, a more complex design with more colors or stitching, and a smaller order all raise the price per patch. The backing and border you choose can affect it, too. If you have a budget in mind, put it in the quote form."],
   ["How do I pay?", "We accept PayPal and all major credit and debit cards. There's no checkout on this website: we send you a free quote first, and you only go ahead when you're happy with the price and the design."],
 ];
 
