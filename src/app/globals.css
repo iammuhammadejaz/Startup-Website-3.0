@@ -379,7 +379,7 @@ h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .foot .foot-social a:hover { background: var(--ink); color: #fff; translate: 0 -3px; }
 .foot dl { display: grid; gap: 12px; }
 .foot dt { font-size: 15px; color: #47585b; }
-.foot dd { max-width: 13em; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.foot dd { max-width: 11.5em; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
 .foot dd a { padding-block: 3px 6px; }
 .foot-end ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .foot-end { max-width: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 24px 30px; border-top: 2px solid var(--accent); font-size: 16px; }
