@@ -41,7 +41,7 @@ export const sample = (name: string, alt: string, w: number, h: number, cover = 
 
 const standard: [string, string][] = [
   ["Minimum order", site.minimum],
-  ["Turnaround", site.turnaround],
+  ["Delivery", `${site.turnaround}, shipping included`],
   ["Quote and mockup", "Free"],
   ["Shipping", "Worldwide"],
 ];
@@ -74,7 +74,7 @@ export const pages: ServicePage[] = [
       work("embroidery/rooster", "Embroidered rooster in bright feathers and a bow"),
     ],
     faqs: [      ["What is the minimum order?", `The minimum is ${site.minimum}. You can order more at any time, and it helps to tell us the full quantity you have in mind so we can include the right price in your quote.`],
-      ["How long do they take?", `Turnaround is ${site.turnaround} after you approve the design. If you have an event or a launch date, put it in the quote form. Rush orders are available on request, and we'll tell you what's possible before you commit.`],
+      ["How long do they take?", `Your patches arrive in ${site.turnaround} after you approve the design, production and shipping included. If you have an event or a launch date, put it in the quote form. Rush orders are available on request, and we'll tell you what's possible before you commit.`],
       ["Can I send my own design?", "Yes. Send finished artwork, a logo or even a rough sketch. We turn it into an embroidery file and show you a preview before we stitch anything, so you can ask for changes to the colors, size or lettering first."],
       ["Which backings can I choose?", "Iron-on, sew-on, hook and loop, or peel and stick. Iron-on is the most popular. Sew-on lasts longest on clothes that are washed often, while hook and loop lets you swap patches on and off."],
     ],
@@ -186,7 +186,7 @@ export const pages: ServicePage[] = [
       work("woven/astronaut", "Shield woven patch with an astronaut"),
     ],
     faqs: [      ["What's the difference between woven and embroidered?", "Embroidery adds raised thread on top of fabric, so you can feel the design. Woven patches are made from thinner threads woven flat, so they're smoother, lighter and better at showing fine detail. Choose woven for small text, and embroidery for texture."],
-      ["What is the minimum order?", `The minimum is ${site.minimum}. Turnaround is ${site.turnaround} after you approve the design. Tell us how many you need and we'll include the price in your quote.`],
+      ["What is the minimum order?", `The minimum is ${site.minimum}. Your patches arrive in ${site.turnaround} after you approve the design, production and shipping included. Tell us how many you need and we'll include the price in your quote.`],
       ["Which backings can I choose?", "Iron-on, sew-on, hook and loop, or peel and stick. Iron-on is the most popular. Tell us what the patch is for and we'll recommend one."],
       ["Can I choose the shape and size?", "Yes. Circles, squares, shields and custom outlines are all possible. Send us the shape and size you need and we'll show it in your mockup. If your design has very small text, we'll tell you when a slightly larger patch would read better."],
       ["Can I see a sample first?", "Yes. We can make a sample patch so you can check the colors, size and detail before the full order goes ahead. Mention it in the quote form and we'll include it in your quote."],
@@ -226,7 +226,7 @@ export const pages: ServicePage[] = [
     h1: "Custom DTF sheets",
     intro: "Your artwork printed on film, ready to heat press onto T‑shirts and other clothing. Full color, flexible, and no stitching needed.",
     hero: work("dtf/phoenix-tee", "Phoenix DTF transfer on a green T-shirt and cap"),
-    facts: [["Minimum order", site.dtf.minimum], ["Turnaround", site.dtf.turnaround], ["Quote", "Free"], ["Shipping", "Worldwide"]],
+    facts: [["Minimum order", site.dtf.minimum], ["Delivery", `${site.dtf.turnaround}, shipping included`], ["Quote", "Free"], ["Shipping", "Worldwide"]],
     choicesTitle: "How DTF works",
     choices: [
       ["Print", "We print your design onto a special film."],
@@ -242,7 +242,7 @@ export const pages: ServicePage[] = [
       work("dtf/boombox-tee", "Boombox DTF transfer on a beige T-shirt and cap"),
       work("dtf/dragon-tee", "Red dragon DTF transfer on a blue T-shirt and cap"),
     ],
-    faqs: [      ["What is the minimum order, and how long does it take?", `The minimum is ${site.dtf.minimum}, and turnaround is ${site.dtf.turnaround} after you approve the design. If you're working to a deadline, add it to the quote form so we can check it before you order.`],
+    faqs: [      ["What is the minimum order, and how long does it take?", `The minimum is ${site.dtf.minimum}. DTF sheets arrive in ${site.dtf.turnaround} after you approve the design, production and shipping included. If you're working to a deadline, add it to the quote form so we can check it before you order.`],
       ["What does DTF stand for?", "It stands for direct to film. We print your design onto a special film, and you transfer it to the fabric with heat. Once the film is peeled away, only the print stays on the garment."],
       ["Which fabrics can I use?", "DTF works on many fabrics, including cotton, polyester and blends, in both light and dark colors. Tell us what you're printing on and we'll check it's suitable. It's always worth testing one piece before you press a full batch."],
       ["What do I need to apply them?", "A heat press gives the most reliable result because it holds an even temperature and pressure across the whole design. A home iron can heat unevenly, which may leave edges loose. Ask us for the pressing details when you order."],

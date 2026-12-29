@@ -27,6 +27,7 @@ const business = [{ "@context": "https://schema.org", "@type": "WebSite", name: 
   name: site.name,
   description: definition,
   foundingDate: company.since,
+  numberOfEmployees: { "@type": "QuantitativeValue", minValue: parseInt(company.people) },
   founder: { "@type": "Person", name: team[0].name, jobTitle: team[0].role },
   url: site.url,
   logo: `${site.url}/logo.png`,
@@ -53,7 +54,7 @@ export default function Home() {
       <SiteHeader patches={links(patchPages)} artwork={links(artworkPages)} />
       <main id="main">
         <Banner />
-        <Facts facts={[["Minimum order", site.minimum], ["Turnaround", site.turnaround], ["Quote and mockup", "Free"], ["Shipping", "Worldwide"]]} />
+        <Facts facts={[["Minimum order", site.minimum], ["Delivery", `${site.turnaround}, shipping included`], ["Quote and mockup", "Free"], ["Shipping", "Worldwide"]]} />
         <p className="wide-pad who">{definition} <Link href={aboutPath}>About us</Link></p>
 
         <section className="band design" id="make">
